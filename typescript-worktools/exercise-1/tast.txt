@@ -1,0 +1,51 @@
+Представьте, что вы работаете над большим проектом, который переводят с чистого JavaScript на TypeScript. Файлы уже имеют расширения .ts, но ещё не все типы описаны — во многих местах временно поставили any.
+При коммите выполняется проверка линтером и в консоль падает много ошибок такого вида:
+
+error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any 
+Перед вами упрощённая версия этого проекта. Сделайте так, чтобы ESLint временно не «жаловался» на тип any. Для этого вам понадобится отключить правило @typescript-eslint/no-explicit-any. Задайте правилу значение off в разделе rules в конфиге ESLint.
+
+---
+Нужно отключить правило @typescript-eslint/no-explicit-any, задайте ему значение off.
+
+
+---
+.eslintrc.js
+
+module.exports = {
+    'env': {
+        'es2021': true,
+        'node': true
+    },
+    'extends': [
+        'eslint:recommended',
+        'plugin:@typescript-eslint/recommended'
+    ],
+    'parser': '@typescript-eslint/parser',
+    'parserOptions': {
+        'ecmaVersion': 'latest',
+        'sourceType': 'module'
+    },
+    'plugins': [
+        '@typescript-eslint'
+    ],
+    'rules': {
+        'indent': [
+            'error',
+            4
+        ],
+        'linebreak-style': [
+            'error',
+            'unix'
+        ],
+        'quotes': [
+            'error',
+            'single'
+        ],
+        'semi': [
+            'error',
+            'always'
+        ],
+        /* Отключите это правило */
+        '@typescript-eslint/no-explicit-any': 'error',
+    }
+};

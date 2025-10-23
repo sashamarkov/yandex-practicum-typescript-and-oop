@@ -1,0 +1,22 @@
+Напишите функцию-обработчик, которая выводит в консоль значение поля ввода при его изменении.
+
+---
+Для поиска поля ввода с определённым id используйте метод document.querySelector.
+Определите тип события event как Event.
+Проверьте тип event.target на HTMLInputElement, чтобы убедиться, что это действительно элемент ввода.
+
+---
+index.ts
+
+function handleInputChange(event /** добавьте тип */) {
+  if (/** сделайте проверку на то, что в event.target действительно инпут */) {
+    console.log(`Значение поля ввода: ${/** значение */}`);
+  }
+}
+
+// Найти поле ввода с id "my-input" и сохранить его в переменную myInput
+const myInput = /** ваш код здесь */
+
+if (myInput) {
+  myInput.addEventListener('input', handleInputChange);
+}

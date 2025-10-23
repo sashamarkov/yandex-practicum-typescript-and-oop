@@ -1,0 +1,30 @@
+Напишите для класса CalculationError новый конструктор, который:
+В свой аргумент принимает код ошибки.
+Вызывает родительский конструктор, передавая ему код ошибки.
+
+---
+Вызвать родительский конструктор можно с помощью super(…).
+
+---
+index.ts
+
+class BaseError {
+    code: string;
+
+    constructor(code: string) {
+        this.code = code;
+    }
+
+    get message() {
+        return 'Неизвестная ошибка';
+    }
+}
+
+class CalculationError extends BaseError {
+
+    /** todo: Напишите новый конcтруктор */
+}
+
+const rangeError = new CalculationError('INVALID_RANGE');
+
+console.log(rangeError.message);

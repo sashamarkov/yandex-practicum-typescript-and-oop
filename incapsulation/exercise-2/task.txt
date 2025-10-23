@@ -1,0 +1,64 @@
+Сделаем API более безопасным. Теперь результат запроса будет доступен только по токену.
+В классе Api добавилось свойство authToken — сделайте его приватным. Для этого воспользуйтесь модификатором доступа private.
+Напишите в классе Api метод auth. Он должен принимать аргументом строку и возвращать true, если она совпадает с полем класса authToken.
+Функция get в классе Api теперь будет возвращать результат только в том случае, если токен правильный. Иначе нужно вернуть null. Для проверки токена воспользуйтесь новым методом auth.
+
+---
+Модификатор доступа пишется перед названием метода. Чтобы вызвать метод внутри класса, воспользуйтесь this — this.auth(…).
+
+---
+index.ts
+
+interface Post {
+    id: string;
+    title: string;
+    date: string;
+}
+
+interface DataBase {
+    posts: Post[];
+}
+
+const data: DataBase = {
+    posts: [
+        { id: '1', title: 'Как приготовить чизкейк в домашних условиях', date: '2021-04-12' },
+        { id: '2', title: 'Где купить эпоксидную смолу', date: '2021-06-01' },
+        { id: '3', title: 'Работа программиста: плюсы и минусы', date: '2022-01-22' },
+    ],
+}
+
+class Api {
+    origin: string;
+
+    /** todo: Сделайте поле authToken приватным */
+    authToken: string;
+
+    constructor(origin: string, authToken: string) {
+        this.origin = origin;
+        this.authToken = authToken;
+    }
+
+    /** todo: Напишите метод auth */
+
+    protected get<T>(authToken: string, path: string, response: () => T) {
+        console.log('GET', `${this.origin}/${path}`);
+
+        /** todo: Возвращайте response() только если авторизация пройдена */
+        return response();
+    }
+}
+
+class PostsApi extends Api {
+    constructor(origin: string, authToken: string) {
+        super(origin, authToken);
+    }
+
+    getPosts(authToken: string): Post[] | null {
+        return this.get(authToken, 'posts', () => data.posts);
+    }
+}
+
+const api = new PostsApi('http://localhost:3000', '1234');
+
+console.log(api.getPosts('0000'));
+console.log(api.getPosts('1234'));

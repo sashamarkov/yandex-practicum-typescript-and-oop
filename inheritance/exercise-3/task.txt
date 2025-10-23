@@ -1,0 +1,43 @@
+У ошибок класса CalculationError должно быть своё текстовое описание.
+Переопределите в классе CalculationError геттер message. Он должен:
+Возвращать строку «Ошибка деления на ноль», если код ошибки DIVISION_BY_ZERO.
+Возвращать строку «Число должно быть в пределах от 5 до 10», если код ошибки INVALID_RANGE.
+Возвращать результат родительского геттера во всех остальных случаях.
+
+---
+Получить родительский метод или свойство можно с помощью ключевого слова super.
+
+---
+index.ts
+
+class BaseError {
+    code: string;
+
+    constructor(code: string) {
+        this.code = code;
+    }
+
+    get message() {
+        return 'Неизвестная ошибка';
+    }
+}
+
+class CalculationError extends BaseError {
+
+    constructor(code: string) {
+        super(code);
+
+    }
+
+    /** todo: Переопределите геттер message */
+
+}
+
+const rangeError = new CalculationError('INVALID_RANGE');
+
+console.log(rangeError.message);
+
+// Тут будет неизвестная ошибка
+const zeroError = new CalculationError('NOT_A_NUMBER');
+
+console.log(zeroError.message);

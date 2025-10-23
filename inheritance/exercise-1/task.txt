@@ -1,0 +1,28 @@
+Обработка ошибок — важная часть любой программы. 
+Есть класс BaseError, представляющий базовую ошибку. У неё есть только код и геттер message, который всегда возвращает строку «Неизвестная ошибка».
+Для ошибок вычисления нужно создать отдельный класс, на основе базового.
+Напишите новый класс CalculationError, который будет наследовать класс BaseError. Новые свойства и конструктор добавим чуть позже.
+
+---
+Чтобы выполнить наследование, воспользуйтесь ключевым словом extends.
+
+---
+index.ts
+
+class BaseError {
+    code: string;
+
+    constructor(code: string) {
+        this.code = code;
+    }
+
+    get message() {
+        return 'Неизвестная ошибка';
+    }
+}
+
+/** todo: Напишите класс CalculationError на основе BaseError */
+
+const rangeError = new CalculationError('INVALID_RANGE');
+
+console.log(rangeError.message);

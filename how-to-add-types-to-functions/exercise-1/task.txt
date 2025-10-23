@@ -1,0 +1,21 @@
+Перед вами несколько функций, у которых не определены типы аргументов и возвращаемого значения. Допишите корректные типы.
+
+---
+Типы для функций указываются либо рядом с аргументами, либо рядом с названием переменной, которой функция присваивается в качестве значения.
+
+---
+index.ts
+
+const mySumm = (a, b) => a + b;
+
+const palneBaggeChecker = (width, height, depth) => {
+	const demensionsSumm = width + height + depth;
+
+	if (demensionsSumm > 100) {
+		const amount = demensionsSumm * 100;
+
+		return `should pay ${amount}` ;
+	}
+
+	return 'not should pay';
+}

@@ -1,0 +1,22 @@
+Даны два объекта. У них есть совпадающие и разные поля. Напишите тип, который подойдёт всем объектам.
+
+---
+Нужно перечислить тип данных каждого объекта и объединить их в union с помощью вертикальной черты.
+
+---
+index.ts
+
+type Skywalker = any
+
+const Luke: Skywalker = {
+	type: "jedi",
+	name: "Luke",
+	father: "Anakin"
+}
+
+const Wader: Skywalker = {
+	type: "sith",
+	name: "Wader",
+	father: null,
+	isDark: true
+}

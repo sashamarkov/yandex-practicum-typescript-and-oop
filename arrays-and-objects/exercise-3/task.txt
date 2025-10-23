@@ -1,0 +1,19 @@
+Перед вами два объекта с одинаковым типом. Сейчас это тип any. Укажите тип, который подойдёт и первому, и второму объекту.
+
+---
+Чтобы указать два типа в одном поле, перечислите их через вертикальную черту: firstValue: string | number .
+Рядом с опциональными полями поставьте знак вопроса: secondValue?: number .
+
+---
+index.ts
+
+const obj1: any = {
+  firstValue: "myString",
+  secondValue: 123,
+  thirdValue: false,
+};
+
+const obj2: any = {
+  firstValue: 123,
+  thirdValue: "myString",
+};
